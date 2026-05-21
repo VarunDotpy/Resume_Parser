@@ -1,32 +1,46 @@
-Resume Key Field Extraction & Visualization
-A document automation pipeline designed to extract contact information from resume PDFs and visually verify their locations using bounding boxes. Built using PyMuPDF and OpenCV.
+# Resume Key Field Extraction & Visualization Pipeline
+A structural data extraction tool that identifies contact information from resume PDFs and verifies coordinates using bounding box visualization. Built with PyMuPDF and OpenCV.
 
-What It Does
-PDF Ingestion: Uploads and reads resume files directly into the Colab environment.
-Metadata Inspection: Automatically extracts PDF properties (Author, Creator, Dates).
-Hierarchical Parsing: Breaks down documents into blocks and individual words with precise (x, y) coordinates.
-Regex Intelligence: Uses targeted Regular Expressions to identify phone numbers across various formats.
-Visual Bounding Boxes: Converts PDF pages into image arrays and uses OpenCV to draw green verification rectangles around detected fields.
-Pipeline Architecture
-Setup: Environment configuration with pymupdf and opencv-python.
-PDF Parsing: fitz.open() → get_text('blocks') for structural analysis.
-Extraction: re.search() applied to text blocks to populate phone_list.
-Mapping: Sliding through get_text('words') to find the exact coordinates of the extracted string.
-Visualization: Pixmap conversion → NumPy array conversion → cv2.rectangle drawing → Display.
-Tech Stack
-Python 3
-PyMuPDF (fitz) — Text extraction and coordinate mapping
-OpenCV (cv2) — Image processing and bounding box visualization
-Pillow (PIL) — Image handling and array conversion
-Regex (re) — Pattern matching for contact details
-Key Functions & Logic
-get_text('blocks'): Used to maintain paragraph structure and block indexing.
-get_text('words'): Used for granular word-level coordinate extraction.
-cv2.rectangle(): Used to draw the visual confirmation on the converted page image.
-How to Run
-Install dependencies: pip install pymupdf opencv-python numpy pillow.
-Upload your resume when prompted by the files.upload() cell.
-Run the Regex cell to find the phone number.
-Execute the Visualization cell to see the phone number highlighted in green.
-Author
-Built as a project for PDF Structural Data Extraction.
+## What It Does
+* **PDF structural analysis**: Extracts text blocks and granular word coordinates.
+* **Regex pattern matching**: Identifies phone numbers and contact details automatically.
+* **Coordinate Mapping**: Converts document space coordinates to pixel space for image processing.
+* **Visual Verification**: Draws real-time bounding boxes on an image representation of the resume to confirm extraction accuracy.
+
+## Pipeline Architecture
+PDF Upload
+↓
+`fitz.open()` & `get_text('blocks')` → Structural metadata + Paragraphs
+↓
+Regex Search (`re`)
+├── Primary: `phone_pattern` search within text blocks
+└── Secondary: List population for validation
+↓
+Localization
+└── `get_text('words')` → Match string vs word-level bboxes
+↓
+Visualization
+└── OpenCV (`cv2`) → Draw green bboxes on page pixmap
+
+## Tech Stack
+* **Python 3**
+* **PyMuPDF (fitz)** — Text extraction, coordinate mapping, and metadata analysis.
+* **OpenCV (cv2)** — Image manipulation and visual bounding box drawing.
+* **Pillow (PIL)** — Conversion between PDF pixmaps and image arrays.
+* **re** — Regular expression engine for field pattern detection.
+* **Google Colab** — Cloud-based development environment.
+
+## Key Logic
+### Field Extraction
+We leverage `get_text('blocks')` to maintain logical reading order, then apply the regex `\d{3}[-.\s]?\d{3}[-.\s]?\d{4}` to find the phone number. 
+
+### Coordinate Logic
+Coordinates are retrieved as floats from PyMuPDF. Before visualization, these are mapped to integers to align with the pixel grid of the converted NumPy image array.
+
+## Lessons Learned
+* **Regex Specificity**: Ensure phone patterns handle different delimiters like dots, dashes, and spaces.
+* **Coordinate Space**: Fitz uses a top-left origin (0,0) which matches OpenCV, simplifying the mapping process compared to standard PDF coordinates.
+* **Environment Management**: Avoid installing `fitz` and `pymupdf` simultaneously to prevent namespace collisions.
+
+## Author
+Project by Varun - Focus on Document AI and Automation.
