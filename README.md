@@ -11,16 +11,24 @@ A structural data extraction tool that identifies contact information from resum
 PDF Upload
 ↓
 `fitz.open()` & `get_text('blocks')` → Structural metadata + Paragraphs
+
 ↓
+
 Regex Search (`re`)
+
 ├── Primary: `phone_pattern` search within text blocks
 └── Secondary: List population for validation
+
 ↓
+
 Localization
 └── `get_text('words')` → Match string vs word-level bboxes
+
 ↓
+
 Visualization
 └── OpenCV (`cv2`) → Draw green bboxes on page pixmap
+
 
 ## Tech Stack
 * **Python 3**
